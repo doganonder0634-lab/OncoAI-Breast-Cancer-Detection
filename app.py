@@ -1,8 +1,12 @@
 from flask import Flask, render_template_string, request
 import pandas as pd
-
+import os 
+import joblib
+paket = joblib.load("oncoai_model.pkl")
+lr_classifer = paket["model"]
+scaler = paket["scaler"]
+ortalama_hasta = paket["ortalama"]
 app = Flask(__name__)
-ortalama_hasta = X_train.mean()
 
 html_tasarim = """
 <!DOCTYPE html>
@@ -164,4 +168,4 @@ def ana_sayfa():
     return render_template_string(html_tasarim, tahmin=tahmin, risk_yuzde=risk_yuzde, guvenli_yuzde=guvenli_yuzde, degerler=degerler)
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
